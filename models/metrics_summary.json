@@ -1,0 +1,10 @@
+{
+  "model": "convnext_tiny.fb_in1k",
+  "classes": 67,
+  "test_accuracy": 0.8328332618945564,
+  "weighted_precision": 0.8367423090889539,
+  "weighted_recall": 0.8328332618945564,
+  "weighted_f1": 0.830405495262753,
+  "best_epoch": 12,
+  "best_validation_loss": 1.3167445387684868
+}

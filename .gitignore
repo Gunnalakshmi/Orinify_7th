@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+.env
+scratch/
+uploads/
+*.log
+Orinify_ConvNeXt_Tiny_Results*
+static/models/
+CVD_Orinify/CVD_Orinify/models/
+.DS_Store
+Thumbs.db

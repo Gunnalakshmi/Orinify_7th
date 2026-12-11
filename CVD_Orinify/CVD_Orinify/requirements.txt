@@ -1,0 +1,9 @@
+ultralytics
+numpy
+pandas
+datetime
+sklearn
+cv2
+os
+moviepy
+requests

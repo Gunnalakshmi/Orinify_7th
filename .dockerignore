@@ -1,0 +1,14 @@
+__pycache__/
+*.py[cod]
+*$py.class
+.git/
+.gitignore
+.venv/
+venv/
+env/
+scratch/
+uploads/
+*.log
+Orinify_ConvNeXt_Tiny_Results*
+static/models/
+CVD_Orinify/CVD_Orinify/models/

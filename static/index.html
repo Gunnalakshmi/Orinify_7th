@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Orinify — Context-Aware Music Intelligence</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/style.css?v=4" />
+  <script src="/static/three.min.js"></script>
+</head>
+<body>
+  <div class="site-wrapper">
+
+    <!-- Clean Header & Navigation -->
+    <header class="header">
+      <div class="header-inner">
+        <div class="brand" id="brandLogo">
+          <span class="brand-name">Orinify</span>
+          <span class="brand-pill">Ambient Intelligence</span>
+        </div>
+
+        <nav class="nav" id="mainNav">
+          <button class="nav-link active" data-tab="home">Home</button>
+          <button class="nav-link" data-tab="live">Live Detection</button>
+          <button class="nav-link" data-tab="video">Video Analysis</button>
+          <button class="nav-link" data-tab="upload">Photo Analysis</button>
+          <button class="nav-link" data-tab="music">Music Recommendations</button>
+          <button class="nav-link" data-tab="about">About</button>
+        </nav>
+
+        <div class="header-status">
+          <span class="status-dot"></span>
+          <span class="status-label" id="engineStatusText">Online</span>
+          <span class="status-divider">•</span>
+          <span class="status-tracks" id="tracksCount">81,344 tracks</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="main">
+
+      <!-- ================= TAB 1: HOME / OVERVIEW ================= -->
+      <section class="tab-section active" id="sec-home">
+        <div class="hero">
+          <!-- Ambient Aurora Color Glow Behind Hero -->
+          <div class="hero-aurora-glow" aria-hidden="true">
+            <div class="aurora-blob aurora-violet"></div>
+            <div class="aurora-blob aurora-cyan"></div>
+            <div class="aurora-blob aurora-rose"></div>
+          </div>
+
+          <span class="hero-badge"><span class="badge-dot-beacon"></span>Spatial Ambient Intelligence</span>
+          <h1 class="hero-title">Music that understands <span class="gradient-text">your space</span>.</h1>
+          <p class="hero-subtitle">
+            Orinify detects your physical environment in real time — analyzing scene type, crowd activity, time of day, and ambient noise to curate a soundtrack that naturally fits where you are.
+          </p>
+
+          <div class="hero-actions">
+            <button class="btn btn-primary" id="btnHeroLive">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="3" />
+                <path d="M3 9V5a2 2 0 0 1 2-2h4M15 3h4a2 2 0 0 1 2 2v4M21 15v4a2 2 0 0 1-2 2h-4M9 21H5a2 2 0 0 1-2-2v-4" />
+              </svg>
+              Start Live Detection
+            </button>
+            <button class="btn btn-secondary" id="btnHeroVideo">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="m22 8-6 4 6 4V8Z"/><rect width="14" height="12" x="2" y="6" rx="2"/>
+              </svg>
+              Upload a Video
+            </button>
+            <button class="btn btn-secondary" id="btnHeroUpload">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/>
+              </svg>
+              Upload a Photo
+            </button>
+          </div>
+
+          <!-- Minimal 3D Spatial Sound Field Showcase (Dark Obsidian Container with Aurora Lighting) -->
+          <div class="stage-3d-wrapper">
+            <div class="stage-3d-card tilt-3d">
+              <div class="stage-3d-header">
+                <div class="stage-3d-title-group">
+                  <span class="status-pulse-dot"></span>
+                  <span class="stage-3d-title">3D Spatial Sound Field</span>
+                  <span class="stage-3d-badge">9D Latent Audio Matrix</span>
+                </div>
+                <div class="stage-3d-controls">
+                  <button class="stage-btn active" id="btnToggle3DMode" title="Toggle Wireframe or Points">Mesh + Orbitals</button>
+                  <button class="stage-btn" id="btnPulse3D" title="Harmonic Wave Pulse">Acoustic Pulse</button>
+                  <button class="stage-btn" id="btnReset3D" title="Reset Rotation">Reset Angle</button>
+                </div>
+              </div>
+
+              <div class="stage-3d-canvas-container" id="stage3DContainer">
+                <canvas id="ambient3DCanvas"></canvas>
+                <div class="stage-3d-hud">
+                  <div class="hud-item"><span class="hud-label">ROTATION:</span> <span id="hudCoords">X: 0.0° Y: 0.0°</span></div>
+                  <div class="hud-item"><span class="hud-label">HARMONIC RESONANCE:</span> <span id="hudFreq">432 Hz Ambient</span></div>
+                  <div class="hud-item"><span class="hud-label">LATENT FIELD:</span> <span class="hud-active">SYNCHRONIZED</span></div>
+                </div>
+                <div class="stage-3d-hint">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 21h5v-5"/></svg>
+                  Interactive 3D: Click &amp; drag to rotate • Scroll to zoom
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Feature Highlights Strip -->
+          <div class="feature-strip">
+            <div class="feature-card">
+              <div class="feature-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/>
+                  <circle cx="12" cy="12" r="3"/>
+                </svg>
+              </div>
+              <div class="feature-info">
+                <h3>Indoor Scene Vision</h3>
+                <p>Fine-tuned ConvNeXt-Tiny classifying 67 environmental scenes with 83.3% benchmark accuracy.</p>
+              </div>
+            </div>
+
+            <div class="feature-card">
+              <div class="feature-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                </svg>
+              </div>
+              <div class="feature-info">
+                <h3>Occupancy & Density</h3>
+                <p>YOLO person detection measures crowd density and visual activity levels in real time.</p>
+              </div>
+            </div>
+
+            <div class="feature-card">
+              <div class="feature-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>
+                </svg>
+              </div>
+              <div class="feature-info">
+                <h3>81,000+ Curated Tracks</h3>
+                <p>Multi-dimensional KNN nearest-neighbor matching across Spotify's 9 musical audio features.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Featured Quick Preview Recommendations -->
+        <div class="section-container">
+          <div class="section-header">
+            <div>
+              <h2 class="section-title">Current Ambient Recommendations</h2>
+              <p class="section-subtitle">Based on your local time, weather, and environmental baseline.</p>
+            </div>
+            <button class="btn btn-sm btn-secondary" id="btnRefreshHomeRecs">Refresh Tracks</button>
+          </div>
+
+          <div class="track-list" id="homeTrackList">
+            <div class="empty-state">Loading recommendations...</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= TAB 2: LIVE DETECTION ================= -->
+      <section class="tab-section" id="sec-live">
+        <div class="section-container">
+          <div class="section-header">
+            <div>
+              <h2 class="section-title">Live Environmental Detection</h2>
+              <p class="section-subtitle">Turn on your camera to continuously identify your indoor environment and adapt your soundtrack.</p>
+            </div>
+            <div class="header-actions">
+              <button class="btn btn-primary" id="btnToggleCam">
+                <span class="btn-dot" id="camStatusDot"></span>
+                <span id="btnCamText">Turn On Camera</span>
+              </button>
+              <button class="btn btn-secondary" id="btnCaptureFrame">Analyze Frame Now</button>
+            </div>
+          </div>
+
+          <div class="detection-layout">
+            <!-- Left: Clean Camera Viewport -->
+            <div class="camera-card">
+              <div class="viewport-box">
+                <video id="webcamVideo" autoplay playsinline muted></video>
+                <canvas id="viewfinderCanvas"></canvas>
+
+                <!-- Standby Placeholder -->
+                <div class="viewport-standby" id="camPlaceholder">
+                  <div class="standby-icon">
+                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                      <path d="m22 8-6 4 6 4V8Z"/><rect width="14" height="12" x="2" y="6" rx="2"/>
+                    </svg>
+                  </div>
+                  <p class="standby-title">Camera is inactive</p>
+                  <p class="standby-desc">Click "Turn On Camera" above to begin real-time scene and crowd detection.</p>
+                </div>
+
+                <!-- Scene Detection Badge -->
+                <div class="scene-overlay-badge" id="detectedSceneBadge" style="display: none;">
+                  <span class="scene-label-tag">Detected Scene</span>
+                  <span class="scene-name-val" id="detectedSceneName">Detecting...</span>
+                  <span class="scene-conf-val" id="detectedSceneConfidence">0% match</span>
+                </div>
+              </div>
+
+              <!-- Microphone Ambient Sound Row -->
+              <div class="audio-sensor-row">
+                <div class="sensor-info">
+                  <div class="sensor-title-row">
+                    <span class="sensor-name">Microphone Noise Level</span>
+                    <span class="sensor-val" id="teleAudioRms">0.20 RMS</span>
+                  </div>
+                  <div class="sensor-bar">
+                    <div class="sensor-bar-fill" id="teleAudioMeter" style="width: 20%;"></div>
+                  </div>
+                </div>
+                <button class="btn btn-sm btn-secondary" id="btnToggleMic">Enable Mic</button>
+              </div>
+            </div>
+
+            <!-- Right: Detected Context Summary Cards -->
+            <div class="context-sidebar">
+              <h3 class="sidebar-title">Detected Environmental Context</h3>
+              
+              <div class="context-card-grid">
+                <div class="context-card">
+                  <span class="context-card-label">Identified Scene</span>
+                  <span class="context-card-val" id="ctxSceneDisplay">Bedroom</span>
+                  <span class="context-card-sub" id="sceneProcessTime">Latency: --</span>
+                </div>
+
+                <div class="context-card">
+                  <span class="context-card-label">People Count</span>
+                  <span class="context-card-val" id="teleOccupants">0</span>
+                  <span class="context-card-sub">Occupants in view</span>
+                </div>
+
+                <div class="context-card">
+                  <span class="context-card-label">Crowd Density</span>
+                  <span class="context-card-val" id="teleCrowdDensity">0.00</span>
+                  <div class="density-bar"><div class="density-fill" id="teleCrowdMeter" style="width: 0%;"></div></div>
+                </div>
+
+                <div class="context-card">
+                  <span class="context-card-label">Atmosphere</span>
+                  <span class="context-card-val" id="liveWeatherTemp">--°C</span>
+                  <span class="context-card-sub" id="liveWeatherStatus">Clear</span>
+                </div>
+
+                <div class="context-card">
+                  <span class="context-card-label">Time Period</span>
+                  <span class="context-card-val" id="liveTimePeriod">Day</span>
+                  <span class="context-card-sub" id="liveTimeClock">--:--</span>
+                </div>
+
+                <div class="context-card">
+                  <span class="context-card-label">Vibe Signature</span>
+                  <span class="context-card-val accent-text" id="vibeSignature">Balanced</span>
+                  <span class="context-card-sub">Calculated profile</span>
+                </div>
+              </div>
+
+              <!-- Top Candidate Predictions -->
+              <div class="candidates-box">
+                <span class="candidates-title">Top Scene Probabilities</span>
+                <div class="candidates-list" id="sceneProbBars">
+                  <div class="candidate-item empty">Awaiting visual input...</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Live Recommended Music Section -->
+          <div class="section-container mt-8">
+            <div class="section-header">
+              <div>
+                <h3 class="section-title">Live Matching Soundtrack</h3>
+                <p class="section-subtitle">Updates dynamically with changes in your environment.</p>
+              </div>
+              <div class="genre-selector-wrap">
+                <select id="genreFilterSelect" class="clean-select">
+                  <option value="all">All Genres</option>
+                  <option value="acoustic">Acoustic</option>
+                  <option value="ambient">Ambient</option>
+                  <option value="chill">Chill</option>
+                  <option value="classical">Classical</option>
+                  <option value="electronic">Electronic</option>
+                  <option value="indie">Indie</option>
+                  <option value="jazz">Jazz</option>
+                  <option value="pop">Pop</option>
+                  <option value="rock">Rock</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="track-list" id="trackCardsGrid">
+              <div class="empty-state">Start camera or analyze a frame to curate matching music.</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= TAB: VIDEO ANALYSIS (FRAME SELECTION WORKFLOW) ================= -->
+      <section class="tab-section" id="sec-video">
+        <div class="section-container">
+          <div class="section-header">
+            <div>
+              <h2 class="section-title">Video Analysis</h2>
+              <p class="section-subtitle">Upload a video clip, browse frames extracted at intervals, select any frame to preview, and analyse it with the scene classifier.</p>
+            </div>
+            <div class="video-interval-control">
+              <label for="videoIntervalSelect" class="interval-label">Frame Interval</label>
+              <select id="videoIntervalSelect" class="clean-select">
+                <option value="auto" selected>Auto (Up to 12 frames)</option>
+                <option value="1">Every 1 second</option>
+                <option value="2">Every 2 seconds</option>
+                <option value="5">Every 5 seconds</option>
+                <option value="10">Every 10 seconds</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="video-workspace-grid">
+            <!-- Left: Video Dropzone & Player -->
+            <div class="video-card">
+              <input type="file" id="videoFileInput" accept="video/mp4,video/quicktime,video/x-msvideo,video/webm,.mp4,.mov,.avi,.webm,.mkv" hidden />
+              
+              <!-- Dropzone when no video selected -->
+              <div class="upload-box" id="videoDropZone">
+                <div class="upload-content" id="videoUploadPrompt">
+                  <div class="upload-icon-circle">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                      <path d="m22 8-6 4 6 4V8Z"/><rect width="14" height="12" x="2" y="6" rx="2"/>
+                    </svg>
+                  </div>
+                  <h3 class="upload-heading">Drag and drop a video, or browse</h3>
+                  <p class="upload-note">Supports MP4, MOV, WebM, AVI. Representative frames will be extracted at intervals for you to select.</p>
+                  <button class="btn btn-secondary" id="btnBrowseVideo">Select Video File</button>
+                </div>
+              </div>
+
+              <!-- Video Player & Metadata (Shown after selection/upload) -->
+              <div class="video-preview-wrapper" id="videoPreviewWrapper" style="display: none;">
+                <div class="video-player-container">
+                  <video id="uploadedVideoPlayer" controls playsinline></video>
+                </div>
+
+                <div class="video-info-strip">
+                  <div class="video-info-text">
+                    <span class="video-filename" id="videoFileNameDisplay">video.mp4</span>
+                    <span class="video-meta-tag" id="videoDurationDisplay">00:00 duration</span>
+                  </div>
+
+                  <div class="video-actions-group">
+                    <button class="btn btn-sm btn-secondary" id="btnReextractFrames">Re-extract Frames</button>
+                    <button class="btn btn-sm btn-secondary" id="btnChangeVideo">Change Video</button>
+                    <button class="btn btn-sm btn-secondary" id="btnRemoveVideo">Remove</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right: Larger Preview of Selected Frame & Analyse Button -->
+            <div class="extracted-frame-card" id="extractedFrameCard" style="display: none;">
+              <div class="card-heading-row">
+                <h3 class="card-heading">Selected Frame Preview</h3>
+                <span class="timestamp-pill" id="extractedTimestampPill">Timestamp: 00:00.0</span>
+              </div>
+
+              <div class="frame-image-container">
+                <img id="extractedFrameImg" alt="Selected video frame preview" />
+                <span class="frame-verified-tag" id="frameSelectionBadge">Ready to Analyse</span>
+              </div>
+
+              <div class="selected-frame-action-bar">
+                <button class="btn btn-primary btn-analyze-frame" id="btnAnalyzeSelectedFrame">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+                  </svg>
+                  Analyse Selected Frame
+                </button>
+                <div class="video-loading-indicator" id="videoLoadingIndicator" style="display: none;">
+                  <span class="spinner-dot"></span>
+                  <span id="videoLoadingText">Processing...</span>
+                </div>
+              </div>
+
+              <div class="frame-meta-summary" id="videoFrameMetaSummary" style="display: none;">
+                <div class="frame-metric">
+                  <span class="metric-k">Identified Scene</span>
+                  <span class="metric-v accent-text" id="videoDetectedScene">--</span>
+                </div>
+                <div class="frame-metric">
+                  <span class="metric-k">Match Confidence</span>
+                  <span class="metric-v" id="videoSceneConfidence">--%</span>
+                </div>
+                <div class="frame-metric">
+                  <span class="metric-k">Occupants in View</span>
+                  <span class="metric-v" id="videoOccupantsCount">0 people</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Selectable Extracted Frame Thumbnails Strip -->
+          <div class="frames-selector-section" id="videoFramesSection" style="display: none;">
+            <div class="frames-selector-header">
+              <div>
+                <h3 class="card-heading">Extracted Video Frames</h3>
+                <p class="section-subtitle" id="videoFramesSubtitle">Click any frame below to preview it and analyse its environment.</p>
+              </div>
+              <span class="frames-count-pill" id="videoFramesCountPill">0 frames</span>
+            </div>
+
+            <div class="frames-thumbnail-grid" id="videoFramesGrid"></div>
+          </div>
+
+          <!-- Video Analysis Results & Recommendations -->
+          <div class="section-container mt-8" id="videoResultsSection" style="display: none;">
+            <div class="section-header">
+              <div>
+                <h3 class="section-title">Context-Based Music Recommendations</h3>
+                <p class="section-subtitle" id="videoRecsSubtitle">Curated for the identified video scene context.</p>
+              </div>
+            </div>
+
+            <div class="track-list" id="videoTrackCardsGrid"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= TAB 4: PHOTO ANALYSIS ================= -->
+      <section class="tab-section" id="sec-upload">
+        <div class="section-container">
+          <div class="section-header">
+            <div>
+              <h2 class="section-title">Photo Analysis</h2>
+              <p class="section-subtitle">Upload any indoor photograph to identify the environment, people present, and recommended music.</p>
+            </div>
+          </div>
+
+          <div class="upload-box" id="dropZone">
+            <input type="file" id="fileInput" accept="image/*" hidden />
+            
+            <div class="upload-content" id="uploadPrompt">
+              <div class="upload-icon-circle">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/>
+                </svg>
+              </div>
+              <h3 class="upload-heading">Drag and drop an image, or browse</h3>
+              <p class="upload-note">Supports JPG, PNG, WebP. Analyzed locally using ConvNeXt-Tiny.</p>
+              <button class="btn btn-secondary" id="btnBrowseFile">Select Photo</button>
+            </div>
+
+            <div class="upload-preview" id="previewWrapper" style="display: none;">
+              <img id="imagePreview" alt="Uploaded photo" />
+              <canvas id="imageCanvas"></canvas>
+              <button class="btn btn-sm btn-secondary btn-replace" id="btnClearImage">Replace Photo</button>
+            </div>
+          </div>
+
+          <!-- Photo Analysis Results -->
+          <div class="upload-results-section" id="uploadResults" style="display: none;">
+            <div class="section-header mt-8">
+              <div>
+                <h3 class="section-title">Analysis Results</h3>
+                <p class="section-subtitle">Detected scene space and curated playlist.</p>
+              </div>
+            </div>
+            <div id="uploadAnalysisContent"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= TAB 4: MUSIC RECOMMENDATIONS & STUDIO ================= -->
+      <section class="tab-section" id="sec-music">
+        <div class="section-container">
+          <div class="section-header">
+            <div>
+              <h2 class="section-title">Music Recommendations Studio</h2>
+              <p class="section-subtitle">Simulate different environmental contexts or fine-tune parameters to explore how music recommendations adapt.</p>
+            </div>
+            <button class="btn btn-secondary btn-sm" id="btnRandomizeContext">Randomize Context</button>
+          </div>
+
+          <div class="studio-grid">
+            <!-- Left: Clean Environment Simulator -->
+            <div class="studio-card">
+              <h3 class="card-heading">Environmental Controls</h3>
+
+              <div class="control-group">
+                <label for="studioSceneSelect" class="control-label">Target Scene Environment</label>
+                <select id="studioSceneSelect" class="clean-select full-width"></select>
+              </div>
+
+              <div class="control-group">
+                <div class="label-row">
+                  <span class="control-label">Time of Day</span>
+                  <span class="control-val" id="valTimePeriod">Evening</span>
+                </div>
+                <div class="pill-group" id="timePeriodPills">
+                  <button class="pill-option" data-val="morning">Morning</button>
+                  <button class="pill-option" data-val="day">Day</button>
+                  <button class="pill-option active" data-val="evening">Evening</button>
+                  <button class="pill-option" data-val="night">Night</button>
+                  <button class="pill-option" data-val="late_night">Late Night</button>
+                </div>
+              </div>
+
+              <div class="control-group">
+                <div class="label-row">
+                  <span class="control-label">Crowd Density</span>
+                  <span class="control-val" id="valCrowdDensity">0.30</span>
+                </div>
+                <input type="range" id="rangeCrowdDensity" min="0" max="1" step="0.05" value="0.30" class="clean-slider" />
+              </div>
+
+              <div class="control-group">
+                <div class="label-row">
+                  <span class="control-label">People in Vicinity</span>
+                  <span class="control-val" id="valPeopleCount">4</span>
+                </div>
+                <input type="range" id="rangePeopleCount" min="0" max="40" step="1" value="4" class="clean-slider" />
+              </div>
+
+              <div class="control-group">
+                <div class="label-row">
+                  <span class="control-label">Ambient Noise (RMS)</span>
+                  <span class="control-val" id="valAudioRms">0.35</span>
+                </div>
+                <input type="range" id="rangeAudioRms" min="0" max="1" step="0.05" value="0.35" class="clean-slider" />
+              </div>
+
+              <div class="control-group">
+                <div class="label-row">
+                  <span class="control-label">Temperature & Weather</span>
+                  <span class="control-val" id="valWeatherTemp">24°C / Dry</span>
+                </div>
+                <input type="range" id="rangeWeatherTemp" min="-5" max="45" step="1" value="24" class="clean-slider" />
+                <label class="checkbox-clean mt-2">
+                  <input type="checkbox" id="checkPrecipitation" />
+                  <span>Rain or precipitation</span>
+                </label>
+              </div>
+
+              <button class="btn btn-primary full-width mt-4" id="btnComputeStudioRecs">
+                Update Recommendations
+              </button>
+            </div>
+
+            <!-- Right: Recommended Songs -->
+            <div class="studio-results-card">
+              <div class="studio-results-header">
+                <h3 class="card-heading">Curated Tracks</h3>
+                <span class="caption-text">KNN Nearest Neighbors over 81,344 tracks</span>
+              </div>
+              <div class="track-list" id="studioTrackCardsGrid">
+                <div class="empty-state">Adjust controls and click "Update Recommendations".</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= TAB 5: ABOUT ================= -->
+      <section class="tab-section" id="sec-about">
+        <div class="section-container">
+          <div class="about-hero">
+            <h2 class="about-title">About Orinify</h2>
+            <p class="about-desc">
+              Orinify is an ambient intelligence system that bridges computer vision, environmental perception, and music recommendation. It curates audio that harmonizes with your physical space rather than just your past listening history.
+            </p>
+          </div>
+
+          <div class="about-grid">
+            <div class="about-card">
+              <h3 class="about-card-title">1. Scene Recognition</h3>
+              <p class="about-card-text">
+                Powered by a fine-tuned <strong>ConvNeXt-Tiny</strong> model trained on the MIT Indoor 67 scene dataset. It recognizes 67 distinct indoor environments — from libraries, coffee shops, and gyms to art studios, living rooms, and concert halls with an 83.3% test accuracy.
+              </p>
+            </div>
+
+            <div class="about-card">
+              <h3 class="about-card-title">2. Activity & Crowd Sensing</h3>
+              <p class="about-card-text">
+                Using <strong>YOLO-11n</strong> person detection, Orinify measures visual occupancy and crowd density. An empty bookstore produces quiet, acoustic focus music, while a bustling crowded cafe shifts the soundtrack towards upbeat, higher-energy rhythms.
+              </p>
+            </div>
+
+            <div class="about-card">
+              <h3 class="about-card-title">3. Environmental Context</h3>
+              <p class="about-card-text">
+                Orinify incorporates circadian phases (morning, daytime, evening, late night), real-time weather conditions from Open-Meteo (temperature, rain, clouds), and ambient acoustic intensity via browser Web Audio RMS noise sensing.
+              </p>
+            </div>
+
+            <div class="about-card">
+              <h3 class="about-card-title">4. 9D Latent Audio Matching</h3>
+              <p class="about-card-text">
+                Environmental parameters are mapped into Spotify's standardized 9-dimensional audio space (Energy, Danceability, Valence, Acousticness, Instrumentalness, Speechiness, Liveness, Tempo, Loudness) and matched via Euclidean KNN across 81,344 curated tracks.
+              </p>
+            </div>
+          </div>
+
+          <!-- Benchmark Metrics Box -->
+          <div class="benchmark-card mt-8">
+            <h3 class="card-heading">Model Performance & Specifications</h3>
+            <div class="metrics-row">
+              <div class="metric-item">
+                <span class="metric-num">83.28%</span>
+                <span class="metric-label">MIT-67 Test Accuracy</span>
+              </div>
+              <div class="metric-item">
+                <span class="metric-num">83.67%</span>
+                <span class="metric-label">Weighted Precision</span>
+              </div>
+              <div class="metric-item">
+                <span class="metric-num">83.04%</span>
+                <span class="metric-label">Weighted F1-Score</span>
+              </div>
+              <div class="metric-item">
+                <span class="metric-num">67</span>
+                <span class="metric-label">Scene Classes</span>
+              </div>
+              <div class="metric-item">
+                <span class="metric-num">81,344</span>
+                <span class="metric-label">Unique Spotify Songs</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Dark Modern Contrasting Footer -->
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <div class="footer-brand-col">
+          <div class="footer-brand">
+            <span class="brand-monogram">O</span>
+            <span class="footer-brand-name">Orinify</span>
+          </div>
+          <p class="footer-tagline">Spatial Environmental Intelligence &amp; Context-Aware Ambient Sound.</p>
+          <div class="footer-badges">
+            <span class="tech-pill"><span class="dot-color dot-violet"></span>ConvNeXt-Tiny</span>
+            <span class="tech-pill"><span class="dot-color dot-cyan"></span>YOLO-11n</span>
+            <span class="tech-pill"><span class="dot-color dot-rose"></span>Spotify 81K KNN</span>
+            <span class="tech-pill"><span class="dot-color dot-amber"></span>WebGL 3D Orbit</span>
+          </div>
+        </div>
+        <div class="footer-nav-col">
+          <span class="footer-heading">Modes</span>
+          <button class="footer-link-btn" onclick="switchTab('live')">Live Camera Detection</button>
+          <button class="footer-link-btn" onclick="switchTab('video')">Video Analysis</button>
+          <button class="footer-link-btn" onclick="switchTab('upload')">Photo Analysis</button>
+          <button class="footer-link-btn" onclick="switchTab('music')">Context Audio Studio</button>
+        </div>
+        <div class="footer-nav-col">
+          <span class="footer-heading">Engine &amp; Latent Space</span>
+          <div class="footer-stat-line"><span class="stat-k">Audio Tracks</span> <span class="stat-v">81,344 Unique</span></div>
+          <div class="footer-stat-line"><span class="stat-k">Scene Classes</span> <span class="stat-v">67 MIT Indoor</span></div>
+          <div class="footer-stat-line"><span class="stat-k">3D Graphics</span> <span class="stat-v">WebGL Harmonic Orb</span></div>
+          <div class="footer-stat-line"><span class="stat-k">Synthesizer</span> <span class="stat-v">Procedural Web Audio</span></div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 Orinify. Ambient Intelligence &amp; Spatial Sound.</span>
+        <span class="footer-system-status"><span class="status-live-beacon"></span> Systems Nominal • WebGL 60 FPS</span>
+      </div>
+    </footer>
+
+    <!-- Bottom Audio Player Minimal Bar (Obsidian Console Style) -->
+    <footer class="player-bar" id="playerBar">
+      <div class="player-inner">
+        <div class="player-left">
+          <div class="player-cover" id="playerCover">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="3"/>
+            </svg>
+          </div>
+          <div class="player-meta">
+            <span class="np-title" id="playerTitle">Orinify Audio Synthesizer</span>
+            <span class="np-artist" id="playerArtist">Click "Preview" on any song to hear an ambient procedural preview</span>
+          </div>
+        </div>
+
+        <div class="player-right">
+          <div class="player-anim-bars" id="synthBars" style="display: none;">
+            <span></span><span></span><span></span><span></span>
+          </div>
+          <button class="btn btn-sm btn-secondary" id="btnStopAudio">Stop Audio</button>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script src="/static/app.js?v=4"></script>
+</body>
+</html>
